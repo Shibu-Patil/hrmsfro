@@ -23,7 +23,9 @@ Without `VITE_API_URL`, the dev server proxies `/api` to `http://localhost:4100`
    VITE_API_URL=https://hrmsbac.onrender.com/api/v1
    ```
 
-   Vite embeds this value at build time, so it must exist during the build, not only at runtime.
+   Add it as a **Config / Plaintext** variable (not Secret) — `VITE_` variables are public by design.
+
+   Vite embeds this value at build time, so it must exist during the build, not only at runtime. If you add it after a deployment was built, create a new deployment by pushing a commit; redeploying a prebuilt deployment will not pick it up.
 3. Build command: `npm run build`, output: `dist` (also set in `vercel.json`).
 4. On the Render backend, add your Vercel URL to `CORS_ORIGINS` and set `APP_BASE_URL` to the same URL so emailed links point to the frontend.
 
